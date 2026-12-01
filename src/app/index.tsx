@@ -1,98 +1,287 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { router } from "expo-router";
 
 export default function HomeScreen() {
+  const robotConnected = false;
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+    >
+      {/* Header */}
+      <Text style={styles.title}>
+        🤖 Elderly Care
+      </Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <Text style={styles.subtitle}>
+        Your Smart Elderly Care Assistant
+      </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+      {/* Yalora Status */}
+      <View style={styles.status}>
+        <Text style={styles.yaloraTitle}>
+          Yalora
+        </Text>
+
+        <Text style={styles.statusLabel}>
+          Robot Status
+        </Text>
+
+        <View style={styles.statusRow}>
+          <View
+            style={[
+              styles.statusDot,
+              robotConnected
+                ? styles.connectedDot
+                : styles.disconnectedDot,
+            ]}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+          <Text
+            style={[
+              styles.statusText,
+              robotConnected
+                ? styles.connectedText
+                : styles.disconnectedText,
+            ]}
+          >
+            {robotConnected
+              ? "Connected"
+              : "Not Connected - Demo"}
+          </Text>
+        </View>
+      </View>
+
+      {/* Dashboard */}
+      <Text style={styles.heading}>
+        Dashboard
+      </Text>
+
+      {/* Medications */}
+      <Pressable
+        style={({ pressed }) => [
+          styles.card,
+          pressed && styles.pressedCard,
+        ]}
+        onPress={() => router.push("/medications")}
+      >
+        <Text style={styles.cardTitle}>
+          💊 Medications
+        </Text>
+
+        <Text style={styles.description}>
+          Manage medicines and schedules
+        </Text>
+
+        <Text style={styles.openText}>
+          Open Medications →
+        </Text>
+      </Pressable>
+
+      {/* Contacts */}
+      <Pressable
+        style={({ pressed }) => [
+          styles.card,
+          pressed && styles.pressedCard,
+        ]}
+        onPress={() => router.push("/explore")}
+      >
+        <Text style={styles.cardTitle}>
+          📞 Contacts
+        </Text>
+
+        <Text style={styles.description}>
+          Manage family and emergency contacts
+        </Text>
+
+        <Text style={styles.openText}>
+          Open Contacts →
+        </Text>
+      </Pressable>
+
+      {/* Patient Profile */}
+      <Pressable
+        style={({ pressed }) => [
+          styles.card,
+          pressed && styles.pressedCard,
+        ]}
+        onPress={() => router.push("/patient-profile")}
+      >
+        <Text style={styles.cardTitle}>
+          👤 Patient Profile
+        </Text>
+
+        <Text style={styles.description}>
+          Manage patient information
+        </Text>
+
+        <Text style={styles.openText}>
+          Open Patient Profile →
+        </Text>
+      </Pressable>
+
+      {/* Notifications */}
+      <Pressable
+        style={({ pressed }) => [
+          styles.card,
+          pressed && styles.pressedCard,
+        ]}
+        onPress={() => router.push("/notifications")}
+      >
+        <Text style={styles.cardTitle}>
+          🔔 Notifications
+        </Text>
+
+        <Text style={styles.description}>
+          Medication reminders and robot alerts
+        </Text>
+
+        <Text style={styles.openText}>
+          Open Notifications →
+        </Text>
+      </Pressable>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#FFF5F8",
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+
+  content: {
+    padding: 20,
+    paddingBottom: 60,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
+
   title: {
-    textAlign: 'center',
+    fontSize: 30,
+    fontWeight: "bold",
+    color: "#9D4167",
+    marginTop: 30,
   },
-  code: {
-    textTransform: 'uppercase',
+
+  subtitle: {
+    fontSize: 15,
+    color: "#B54D78",
+    marginBottom: 25,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  status: {
+    backgroundColor: "#FADCE8",
+    padding: 20,
+    borderRadius: 20,
+    marginBottom: 25,
+    borderWidth: 1,
+    borderColor: "#F5C2D7",
+  },
+
+  yaloraTitle: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#9D4167",
+    marginBottom: 10,
+  },
+
+  statusLabel: {
+    fontSize: 17,
+    fontWeight: "600",
+    color: "#5D2940",
+    marginBottom: 12,
+  },
+
+  statusRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  statusDot: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    marginRight: 10,
+  },
+
+  connectedDot: {
+    backgroundColor: "#22C55E",
+  },
+
+  disconnectedDot: {
+    backgroundColor: "#991B1B",
+  },
+
+  statusText: {
+    fontSize: 18,
+    fontWeight: "600",
+  },
+
+  connectedText: {
+    color: "#166534",
+  },
+
+  disconnectedText: {
+    color: "#991B1B",
+  },
+
+  heading: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 15,
+    color: "#9D4167",
+  },
+
+  card: {
+    backgroundColor: "#FFEBF2",
+    padding: 22,
+    borderRadius: 18,
+    marginBottom: 14,
+
+    borderWidth: 1,
+    borderColor: "#FADCE8",
+
+    elevation: 3,
+    shadowColor: "#B54D78",
+
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
+  },
+
+  pressedCard: {
+    backgroundColor: "#FADCE8",
+    opacity: 0.85,
+  },
+
+  cardTitle: {
+    fontSize: 19,
+    fontWeight: "bold",
+    marginBottom: 8,
+    color: "#9D4167",
+  },
+
+  description: {
+    fontSize: 15,
+    color: "#5D2940",
+  },
+
+  openText: {
+    color: "#B54D78",
+    fontWeight: "bold",
+    marginTop: 12,
+    fontSize: 14,
   },
 });
